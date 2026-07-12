@@ -1,18 +1,74 @@
 .landingPageContainer {
-    width: 100vw;
-    height: 100vh;
-    background: url("/public/background.png");
-    background-repeat: no-repeat;
-    background-size: cover;
-    color: white;
+  width: 100vw;
+  height: 100vh;
+  background: url("/background5.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
 }
 
 .landingPageContainer nav {
-    padding-inline: 1.2rem;
-    padding-block: 1.6rem;
+  padding-inline: 1.2rem;
+  padding-block: 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .navHeader {
-    font-size: 1.8rem;
-    font-weight: 600;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.navList {
+  display: flex;
+  gap: 1.6rem;
+  cursor: pointer;
+}
+
+.landingPageContent {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 3rem;
+  height: 80vh;
+  align-items: center;
+}
+
+.landingPageText {
+  font-size: 2.2rem;
+}
+
+.landingPageText div[role="button"] {
+  background: #0a98a8;
+  width: fit-content;
+  padding: 0.3rem 0.9rem;
+  border-radius: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.landingPageText div[role="button"] a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.8rem;
+}
+
+.landingPageText h1 {
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: #0a98a8 !important;
+}
+
+.landingPageImage {
+  width: 45%;
+  max-width: 700px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.landingPageImage img {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
 }

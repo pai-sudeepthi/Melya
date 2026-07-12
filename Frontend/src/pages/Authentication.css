@@ -1,0 +1,31 @@
+* {
+  color: #ffffff !important;
+}
+
+.inputField {
+  background-color: #374151;
+  color: #fff;
+  border-color: #303946;
+}
+
+.clickButton {
+  background-color: #087f8c !important;
+}
+
+.clickButton:hover {
+  background-color: #0a98a8 !important;
+}
+
+.authToggleButton {
+  min-width: 100px;
+}
+
+.authToggleButton.active {
+  background-color: #0a98a8 !important;
+  color: #000 !important;
+}
+
+.authToggleButton.inactive {
+  background-color: transparent !important;
+  color: #0a98a8 !important;
+}
