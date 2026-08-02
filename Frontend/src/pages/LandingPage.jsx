@@ -6,6 +6,7 @@ export default function LandingPage() {
     <div className="landingPageContainer">
       <nav>
         <div className="navHeader">
+          <img src="/Logo.png" alt="Logo" className="logoIcon" />
           <h2>MELYA</h2>
         </div>
         <div className="navList">

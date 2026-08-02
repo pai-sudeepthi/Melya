@@ -10,10 +10,17 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { AuthContext } from "../contexts/AuthContext";
 import { Snackbar } from "@mui/material";
-import "./Authentication.css";
+import "../styles/Authentication.css";
 // TODO remove, this demo shouldn't need to reset the theme.
 
-const defaultTheme = createTheme();
+const defaultTheme = createTheme({
+  palette: {
+    text: {
+      primary: "#ffffff",
+      secondary: "#e5e7eb",
+    },
+  },
+});
 
 export default function Authentication() {
   const [username, setUsername] = React.useState("");
@@ -85,7 +92,7 @@ export default function Authentication() {
               justifyContent: "center",
             }}
           >
-            <Avatar sx={{ m: 1, bgcolor: "secondary.main" }}>
+            <Avatar sx={{ m: 2, bgcolor: "#0F172A" }}>
               <LockOutlinedIcon />
             </Avatar>
 
@@ -152,7 +159,7 @@ export default function Authentication() {
                 id="password"
               />
 
-              <p style={{ color: "red" }}>{error}</p>
+              <p className="errorLine">{error}</p>
 
               <Button
                 className="clickButton"
