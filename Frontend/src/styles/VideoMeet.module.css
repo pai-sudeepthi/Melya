@@ -9,7 +9,7 @@
   bottom: 10vh;
   height: 30vh;
   width: auto;
-  right: 0;
+  right: 4vh;
   border-radius: 20px;
 }
 
@@ -25,4 +25,15 @@
 }
 
 .conferenceView {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px;
+  gap: 10px;
+}
+
+.conferenceViewVideo {
+  width: 40vw;
+  height: 45vh;
+  min-width: 30vw;
+  border-radius: 1rem;
 }
