@@ -9,7 +9,7 @@
   bottom: 10vh;
   height: 30vh;
   width: auto;
-  right: 4vh;
+  left: 4vh;
   border-radius: 20px;
 }
 
@@ -36,4 +36,27 @@
   height: 45vh;
   min-width: 30vw;
   border-radius: 1rem;
+}
+
+.chatRoom {
+  position: absolute;
+  padding: 1rem;
+  right: 0.7rem;
+  top: 0.7rem;
+  width: 30vw;
+  height: 90vh;
+  border-radius: 0.7rem;
+  background-color: #212b3c;
+  color: #c8c6c6;
+}
+
+.chatContainer {
+  position: relative;
+  height: 100%;
+}
+
+.chattingArea {
+  position: absolute;
+  bottom: 0;
+  display: flex;
 }

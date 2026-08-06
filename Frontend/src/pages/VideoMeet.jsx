@@ -9,6 +9,7 @@ import ScreenShareIcon from "@mui/icons-material/ScreenShare";
 import StopScreenShare from "@mui/icons-material/StopScreenShare";
 import ChatIcon from "@mui/icons-material/Chat";
 import io from "socket.io-client";
+import { useNavigate } from "react-router-dom";
 
 import styles from "../styles/VideoMeet.module.css";
 
@@ -219,7 +220,6 @@ export default function VideoMeet() {
     return socketIDRef.current < fromId;
   };
 
-  //TODO:
   let gotMessageFromServer = (fromId, message) => {
     let signal = JSON.parse(message);
 
@@ -292,8 +292,16 @@ export default function VideoMeet() {
     }
   };
 
-  //TODO:
-  let addMessage = () => {};
+  let addMessage = (data, sender, socketIdSender) => {
+    setMessages((prevMessages) => [
+      ...prevMessages,
+      { sender: sender, data: data },
+    ]);
+
+    if (socketIdSender !== socketIDRef.current) {
+      setNewMessages((prevMessages) => prevMessages + 1);
+    }
+  };
 
   let connectToSocketServer = () => {
     socketRef.current = io.connect(server_url, { secure: false });
@@ -382,6 +390,8 @@ export default function VideoMeet() {
     connectToSocketServer();
   };
 
+  let routeTo = useNavigate();
+
   let connect = () => {
     setAskForUsername(false);
     getMedia();
@@ -455,6 +465,22 @@ export default function VideoMeet() {
     setScreen(!screen);
   };
 
+  let sendMessage = () => {
+    socketRef.current.emit("chat-message", message, username);
+    setMessage("");
+  };
+
+  let handleEndCall = () => {
+    try {
+      let tracks = localVideoRef.current.srcObject.getTracks();
+      tracks.forEach((track) => track.stop());
+    } catch (e) {
+      console.log(e);
+    }
+
+    routeTo("/home");
+  };
+
   return (
     <div>
       {askForUsername === true ? (
@@ -477,11 +503,49 @@ export default function VideoMeet() {
         </div>
       ) : (
         <div className={styles.meetVideoContainer}>
+          {showModel ? (
+            <div className={styles.chatRoom}>
+              <div className={styles.chatContainer}>
+                <h1>Chat</h1>
+
+                <div>
+                  {messages.length > 0 ? (
+                    messages.map((message, index) => {
+                      return (
+                        <div key={index} style={{ marginBottom: "20px" }}>
+                          <p style={{ fontWeight: "bold" }}>{message.sender}</p>
+                          <p>{message.data}</p>
+                        </div>
+                      );
+                    })
+                  ) : (
+                    <p>No messages yet</p>
+                  )}
+                </div>
+
+                <div className={styles.chattingArea}>
+                  <TextField
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    id="filled-basic"
+                    label="Enter your message"
+                    variant="filled"
+                  />
+                  <Button variant="contained" onClick={sendMessage}>
+                    Send
+                  </Button>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <></>
+          )}
+
           <div className={styles.buttonContainer}>
             <IconButton onClick={handleVideo} style={{ color: "white" }}>
               {video === true ? <VideocamIcon /> : <VideocamOffIcon />}
             </IconButton>
-            <IconButton style={{ color: "red" }}>
+            <IconButton onClick={handleEndCall} style={{ color: "red" }}>
               <CallEndIcon />
             </IconButton>
             <IconButton onClick={handleAudio} style={{ color: "white" }}>
@@ -497,7 +561,10 @@ export default function VideoMeet() {
             )}
 
             <Badge badgeContent={newMessages} max={999} color="primary">
-              <IconButton style={{ color: "white" }}>
+              <IconButton
+                onClick={() => setShowModel(!showModel)}
+                style={{ color: "white" }}
+              >
                 <ChatIcon />
               </IconButton>
             </Badge>
