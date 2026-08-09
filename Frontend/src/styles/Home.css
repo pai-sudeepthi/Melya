@@ -1,0 +1,69 @@
+.homeContainer {
+  height: 100vh;
+  width: 100vw;
+  background-color: #0f172a;
+  color: white;
+}
+
+.navBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #273043;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navField {
+  color: white;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.meetContainer {
+  display: flex;
+  padding-inline: 20px;
+  height: 80vh;
+  gap: 10vw;
+  justify-content: center;
+}
+
+.leftPanel {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.meetingCodeInput {
+  background-color: white;
+  border-radius: 5px;
+  opacity: 0.6;
+}
+
+.rightPanel {
+  display: flex;
+  align-items: center;
+}
+
+.rightPanel > img {
+  width: 25vw;
+  height: auto;
+  border-radius: 20px;
+}
+
+/* History Component */
+
+.historyContainer > h1 {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.cardContainer {
+  width: 80%;
+  height: 5rem;
+  background-color: #494e5a !important;
+  color: white !important;
+  border-radius: 1rem !important;
+  margin: 2rem auto;
+}

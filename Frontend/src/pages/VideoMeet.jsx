@@ -560,7 +560,7 @@ export default function VideoMeet() {
               <></>
             )}
 
-            <Badge badgeContent={newMessages} max={999} color="primary">
+            <Badge badgeContent={newMessages} max={99} color="primary">
               <IconButton
                 onClick={() => setShowModel(!showModel)}
                 style={{ color: "white" }}

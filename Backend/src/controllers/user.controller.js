@@ -2,6 +2,7 @@ import httpStatus from "http-status";
 import bcrypt from "bcrypt";
 import { User } from "../models/user.model.js";
 import crypto from "crypto";
+import { Meeting } from "../models/meeting.model.js";
 
 const login = async (req, res) => {
   const { username, password } = req.body;
@@ -68,4 +69,49 @@ const register = async (req, res) => {
   }
 };
 
-export { login, register };
+const getUserHistory = async (req, res) => {
+  const { token } = req.query;
+
+  try {
+    const user = await User.findOne({ token: token });
+    const meetings = await Meeting.find({ user_id: user.username });
+    res.json(meetings);
+  } catch (e) {
+    res.json({ message: `Something went Wrong ${e.message}` });
+  }
+};
+
+const addToUserHistory = async (req, res) => {
+  const { token, meetingCode } = req.body;
+
+  try {
+    const user = await User.findOne({ token: token });
+    if (!user) {
+      return res
+        .status(httpStatus.NOT_FOUND)
+        .json({ message: "User not found" });
+    }
+
+    const newMeeting = new Meeting({
+      user_id: user.username,
+      meetingCode: meetingCode,
+    });
+    const meeting = await newMeeting.save();
+
+    if (!meeting) {
+      return res
+        .status(httpStatus.INTERNAL_SERVER_ERROR)
+        .json({ message: "Failed to save meeting history" });
+    }
+
+    return res
+      .status(httpStatus.CREATED)
+      .json({ message: "Meeting added to history", meeting });
+  } catch (e) {
+    return res
+      .status(httpStatus.INTERNAL_SERVER_ERROR)
+      .json({ message: `Something went wrong: ${e.message}` });
+  }
+};
+
+export { login, register, getUserHistory, addToUserHistory };

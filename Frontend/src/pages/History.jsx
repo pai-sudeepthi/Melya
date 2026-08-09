@@ -1,0 +1,90 @@
+import React, { useEffect, useState } from "react";
+import { AuthContext } from "../contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import CardActions from "@mui/material/CardActions";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import IconButton from "@mui/material/IconButton";
+import HomeIcon from "@mui/icons-material/Home";
+
+import "../styles/Home.css";
+
+export default function History() {
+  const { getHistoryOfUser } = React.useContext(AuthContext);
+  const [meetings, setMeetings] = useState([]);
+  const routeTo = useNavigate();
+
+  useEffect(() => {
+    const fetchHistory = async () => {
+      try {
+        const history = await getHistoryOfUser();
+        setMeetings(history);
+      } catch {
+        //implement snackbar
+      }
+    };
+
+    fetchHistory();
+  }, []);
+
+  let formatDate = (dateString) => {
+    const date = new Date(dateString);
+    const day = date.getDate().toString().padStart(2, "0");
+    const month = (date.getMonth() + 1).toString().padStart(2, "0");
+    const year = date.getFullYear();
+    const hours = date.getHours().toString().padStart(2, "0");
+    const minutes = date.getMinutes().toString().padStart(2, "0");
+    return `${day}-${month}-${year} ${hours}:${minutes}`;
+  };
+
+  return (
+    <div className="homeContainer">
+      <div className="navBar">
+        <div className="navLogo">
+          <h1>MELYA</h1>
+        </div>
+        <div className="navField">
+          <div
+            style={{ display: "flex", alignItems: "center" }}
+            onClick={() => {
+              routeTo("/home");
+            }}
+          >
+            <IconButton>
+              <HomeIcon style={{ color: "white" }} />
+            </IconButton>
+            <p>Home</p>
+          </div>
+          <p style={{ marginLeft: "1rem" }}>Logout</p>
+        </div>
+      </div>
+      <div className="historyContainer">
+        <h1>Meeting History</h1>
+        {meetings.length !== 0 ? (
+          meetings.map((code) => {
+            return (
+              <Card key={code._id} className="cardContainer" variant="outlined">
+                <CardContent>
+                  <Typography>Meeting Code : {code.meetingCode}</Typography>
+                  <Typography>Date : {formatDate(code.date)}</Typography>
+                </CardContent>
+              </Card>
+            );
+          })
+        ) : (
+          <p
+            style={{
+              textAlign: "center",
+              fontSize: "1.5rem",
+              marginTop: "2rem",
+            }}
+          >
+            No meetings found
+          </p> //check this
+        )}
+      </div>
+    </div>
+  );
+}
