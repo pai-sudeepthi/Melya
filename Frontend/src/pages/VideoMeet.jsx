@@ -12,6 +12,7 @@ import io from "socket.io-client";
 import { useNavigate } from "react-router-dom";
 
 import styles from "../styles/VideoMeet.module.css";
+import { ClassNames } from "@emotion/react";
 
 const server_url = "http://localhost:8000"; // put this inside env
 
@@ -484,21 +485,50 @@ export default function VideoMeet() {
   return (
     <div>
       {askForUsername === true ? (
-        <div>
-          <h2>Enter into Lobby</h2>
-          <TextField
-            id="outlined-basic"
-            label="Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            variant="outlined"
-          />
-          <Button variant="contained" onClick={connect}>
-            Connect
-          </Button>
+        <div className={styles.lobbyContainer}>
+          <h1>Enter into Lobby</h1>
+          <div className={styles.inputBtn}>
+            <TextField
+              id="outlined-basic"
+              label="Username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              variant="outlined"
+              sx={{
+                "& .MuiInputLabel-root": {
+                  color: "rgba(255,255,255,0.8)",
+                  "&:hover": { color: "#ffffff" },
+                  "&.Mui-focused": {
+                    color: "#ffffff",
+                    backgroundColor: "#0f172a",
+                  },
+                },
+                "& .MuiOutlinedInput-root": {
+                  color: "#ffffff",
+                  "& fieldset": {
+                    borderColor: "rgba(255,255,255,0.7)",
+                  },
+                  "&:hover fieldset": {
+                    borderColor: "#ffffff",
+                  },
+                  "&.Mui-focused fieldset": {
+                    borderColor: "#ffffff",
+                  },
+                },
+              }}
+            />
+            <Button variant="contained" onClick={connect}>
+              Connect
+            </Button>
+          </div>
 
           <div>
-            <video ref={localVideoRef} autoPlay muted></video>
+            <video
+              className={styles.lobbyVideo}
+              ref={localVideoRef}
+              autoPlay
+              muted
+            ></video>
           </div>
         </div>
       ) : (

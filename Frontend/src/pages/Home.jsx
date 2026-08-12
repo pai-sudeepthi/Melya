@@ -13,6 +13,20 @@ function Home() {
   const [meetingCode, setMeetingCode] = React.useState("");
   const { addToUserHistory } = React.useContext(AuthContext);
 
+  function logout() {
+    const token = localStorage.getItem("token");
+
+    fetch("http://localhost:8000/api/users/logout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token }),
+    }).finally(() => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      navigate("/auth");
+    });
+  }
+
   let handleJoinVideoCall = async () => {
     const code = meetingCode.trim();
     if (!code) return;
@@ -45,7 +59,9 @@ function Home() {
               </IconButton>
               <p>History</p>
             </div>
-            <p style={{ marginLeft: "1rem" }}>Logout</p>
+            <p style={{ marginLeft: "1rem" }} onClick={logout}>
+              Logout
+            </p>
           </div>
         </div>
 

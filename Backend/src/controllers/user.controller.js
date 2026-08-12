@@ -114,4 +114,28 @@ const addToUserHistory = async (req, res) => {
   }
 };
 
-export { login, register, getUserHistory, addToUserHistory };
+const logout = async (req, res) => {
+  const { token } = req.body;
+
+  try {
+    const user = await User.findOne({ token: token });
+    if (!user) {
+      return res
+        .status(httpStatus.NOT_FOUND)
+        .json({ message: "User not found" });
+    }
+
+    user.token = null;
+    await user.save();
+
+    return res
+      .status(httpStatus.OK)
+      .json({ message: "Logged out successfully" });
+  } catch (e) {
+    return res
+      .status(httpStatus.INTERNAL_SERVER_ERROR)
+      .json({ message: `Error logging out: ${e.message}` });
+  }
+};
+
+export { login, register, getUserHistory, addToUserHistory, logout };

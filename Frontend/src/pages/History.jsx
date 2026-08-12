@@ -39,6 +39,20 @@ export default function History() {
     return `${day}-${month}-${year} ${hours}:${minutes}`;
   };
 
+  function logout() {
+    const token = localStorage.getItem("token");
+
+    fetch("http://localhost:8000/api/users/logout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token }),
+    }).finally(() => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      routeTo("/auth");
+    });
+  }
+
   return (
     <div className="homeContainer">
       <div className="navBar">
@@ -57,7 +71,9 @@ export default function History() {
             </IconButton>
             <p>Home</p>
           </div>
-          <p style={{ marginLeft: "1rem" }}>Logout</p>
+          <p style={{ marginLeft: "1rem" }} onClick={logout}>
+            Logout
+          </p>
         </div>
       </div>
       <div className="historyContainer">
@@ -82,7 +98,7 @@ export default function History() {
             }}
           >
             No meetings found
-          </p> //check this
+          </p>
         )}
       </div>
     </div>
