@@ -1,73 +1,154 @@
+/* Mobile Styling */
 .landingPageContainer {
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
   background: url("/background5.jpg");
   background-repeat: no-repeat;
   background-size: cover;
+  background-position: center;
   color: white;
+  overflow-x: hidden;
 }
 
 .landingPageContainer nav {
-  padding-inline: 1.2rem;
-  padding-block: 1.6rem;
+  position: relative;
+  padding-inline: 1rem;
+  padding-block: 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .navHeader {
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 0.8rem;
 }
 
 .logoIcon {
+  height: 2rem;
+}
+
+.navToggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 2.4rem;
   height: 2.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.navToggle span {
+  width: 100%;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.navToggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navToggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.navToggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .navList {
+  position: absolute;
+  top: 100%;
+  right: 1rem;
   display: flex;
-  gap: 1.6rem;
+  flex-direction: column;
+  gap: 0;
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  min-width: 180px;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    max-height 0.25s ease,
+    opacity 0.2s ease;
   cursor: pointer;
+  z-index: 15;
 }
 
+.navList.open {
+  max-height: 300px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.navList > * {
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.navList > *:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navList > *:hover {
+  background: rgba(10, 152, 168, 0.3);
+}
+
+/* --- Hero content --- */
 .landingPageContent {
   display: flex;
-  justify-content: space-between;
-  padding-inline: 3rem;
-  height: 80vh;
+  flex-direction: column-reverse;
+  justify-content: center;
+  padding-inline: 1.5rem;
+  padding-block: 2rem;
+  min-height: 80vh;
   align-items: center;
+  text-align: center;
+  gap: 1.5rem;
 }
 
 .landingPageText {
-  font-size: 2.2rem;
+  font-size: 1.1rem;
+  margin-top: 1.2rem;
+}
+
+.landingPageText h1 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #0a98a8 !important;
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
 }
 
 .landingPageText div[role="button"] {
   background: #0a98a8;
   width: fit-content;
-  padding: 0.3rem 0.9rem;
+  padding: 0.5rem 1.1rem;
   border-radius: 0.8rem;
-  margin-top: 1.2rem;
+  margin: 1.2rem auto 0;
 }
 
 .landingPageText div[role="button"] a {
   color: white;
   text-decoration: none;
-  font-size: 1.8rem;
-}
-
-.landingPageText h1 {
-  font-size: 2.8rem;
-  font-weight: bold;
-  color: #0a98a8 !important;
+  font-size: 1.1rem;
 }
 
 .landingPageImage {
-  width: 45%;
-  max-width: 700px;
+  width: 70%;
+  max-width: 320px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -76,6 +157,122 @@
 .landingPageImage img {
   width: 100%;
   height: auto;
-  max-height: 70vh;
+  max-height: 40vh;
   object-fit: contain;
+}
+
+/* Tablet styling */
+@media (min-width: 768px) {
+  .landingPageContainer nav {
+    padding-inline: 2rem;
+    padding-block: 1.4rem;
+  }
+
+  .navHeader {
+    font-size: 1.6rem;
+  }
+
+  .logoIcon {
+    height: 2.2rem;
+  }
+
+  .navToggle {
+    display: none;
+  }
+
+  .navList {
+    position: static;
+    flex-direction: row;
+    gap: 1.6rem;
+    background: none;
+    border-radius: 0;
+    min-width: unset;
+    max-height: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navList > * {
+    padding: 0;
+    border-bottom: none !important;
+  }
+
+  .navList > *:hover {
+    background: none;
+    opacity: 0.8;
+  }
+
+  .landingPageContent {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-inline: 2.5rem;
+    text-align: left;
+  }
+
+  .landingPageText {
+    font-size: 1.6rem;
+  }
+
+  .landingPageText h1 {
+    font-size: 2.3rem;
+  }
+
+  .landingPageText div[role="button"] {
+    margin: 1.2rem 0 0;
+  }
+
+  .landingPageImage {
+    width: 45%;
+    max-width: 500px;
+  }
+
+  .landingPageImage img {
+    max-height: 60vh;
+  }
+}
+
+/* Desktop Styling */
+@media (min-width: 1024px) {
+  .landingPageContainer nav {
+    padding-inline: 1.2rem;
+    padding-block: 1.6rem;
+  }
+
+  .navHeader {
+    font-size: 1.8rem;
+  }
+
+  .logoIcon {
+    height: 2.4rem;
+  }
+
+  .landingPageContent {
+    padding-inline: 3rem;
+    height: 80vh;
+  }
+
+  .landingPageText {
+    font-size: 2.2rem;
+  }
+
+  .landingPageText h1 {
+    font-size: 2.8rem;
+  }
+
+  .landingPageText div[role="button"] {
+    padding: 0.3rem 0.9rem;
+  }
+
+  .landingPageText div[role="button"] a {
+    font-size: 1.8rem;
+  }
+
+  .landingPageImage {
+    width: 45%;
+    max-width: 700px;
+  }
+
+  .landingPageImage img {
+    max-height: 70vh;
+  }
 }

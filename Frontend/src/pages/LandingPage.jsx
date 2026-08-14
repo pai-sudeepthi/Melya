@@ -1,9 +1,14 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import "../App.css";
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const [navOpen, setNavOpen] = useState(false);
+
+  const closeNav = () => setNavOpen(false);
+
   return (
     <div className="landingPageContainer">
       <nav>
@@ -11,7 +16,17 @@ export default function LandingPage() {
           <img src="/Logo.png" alt="Logo" className="logoIcon" />
           <h2>MELYA</h2>
         </div>
-        <div className="navList">
+        <button
+          className={`navToggle ${navOpen ? "open" : ""}`}
+          onClick={() => setNavOpen(!navOpen)}
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div className={`navList ${navOpen ? "open" : ""}`}>
           <p
             onClick={() => {
               navigate("/sdkhuddskj");

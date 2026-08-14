@@ -54,7 +54,7 @@ export default function History() {
   }
 
   return (
-    <div className="homeContainer">
+    <div className="historyContainer">
       <div className="navBar">
         <div className="navLogo">
           <h1>MELYA</h1>
@@ -76,7 +76,7 @@ export default function History() {
           </p>
         </div>
       </div>
-      <div className="historyContainer">
+      <div className="historyBody" style={{ backgroundColor: "#0f172a" }}>
         <h1>Meeting History</h1>
         {meetings.length !== 0 ? (
           meetings.map((code) => {
@@ -95,11 +95,20 @@ export default function History() {
               textAlign: "center",
               fontSize: "1.5rem",
               marginTop: "2rem",
+              height: "66vh",
             }}
           >
             No meetings found
           </p>
         )}
+        <div className="footerDiv">
+          <p
+            style={{
+              height: "50px",
+              marginTop: "2rem",
+            }}
+          ></p>
+        </div>
       </div>
     </div>
   );

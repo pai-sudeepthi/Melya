@@ -70,7 +70,7 @@ function Home() {
             <div>
               <h2>Let&apos;s meet, effortlessly</h2>
               <p>Fast, secure, and distraction-free video conversations.</p>
-              <div style={{ display: "flex", gap: "1rem" }}>
+              <div style={{ display: "flex", gap: "1rem", marginTop: "1rem" }}>
                 <TextField
                   className="meetingCodeInput"
                   label="Meeting Code"

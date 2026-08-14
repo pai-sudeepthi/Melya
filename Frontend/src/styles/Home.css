@@ -1,21 +1,26 @@
+/* Mobile Styling */
 .homeContainer {
-  height: 100vh;
+  min-height: 100vh;
   width: 100vw;
   background-color: #0f172a;
   color: white;
-}
-
-.navLogo {
-  margin-left: 0.7rem;
+  overflow-x: hidden;
 }
 
 .navBar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem;
+  padding: 0.8rem 1rem;
   background-color: #273043;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  gap: 0.6rem;
+}
+
+.navLogo {
+  margin-left: 0.3rem;
+  font-size: 0.95rem;
 }
 
 .navField {
@@ -23,21 +28,29 @@
   display: flex;
   align-items: center;
   cursor: pointer;
-  margin-right: 0.7rem;
+  margin-right: 0.3rem;
+  font-size: 0.85rem;
+  gap: 0.4rem;
 }
 
 .meetContainer {
   display: flex;
-  padding-inline: 20px;
-  height: 80vh;
-  gap: 10vw;
+  flex-direction: column;
+  padding-inline: 1rem;
+  padding-block: 1.5rem;
+  min-height: auto;
+  gap: 2rem;
   justify-content: center;
+  align-items: center;
 }
 
 .leftPanel {
-  height: 100%;
+  margin-top: 4rem;
+  height: auto;
+  width: 100%;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .leftPanel > div {
@@ -45,31 +58,129 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  text-align: center;
+  width: 100%;
 }
+
 .leftPanel > div > h2 {
-  font-size: 3rem;
+  font-size: 1.6rem;
+  line-height: 1.3;
 }
 
 .meetingCodeInput {
   background-color: white;
   border-radius: 5px;
   opacity: 0.6;
+  width: 100%;
+  max-width: 320px;
 }
 
 .rightPanel {
+  margin-top: 2rem;
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
 .rightPanel > img {
-  width: 25vw;
-  height: auto;
+  width: 68vw;
+  max-width: 280px;
+  height: 30vh;
   border-radius: 20px;
+}
+
+/* Tablet Styling */
+@media (min-width: 768px) {
+  .navBar {
+    padding: 1rem 1.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .navLogo {
+    font-size: 1.1rem;
+  }
+
+  .navField {
+    font-size: 1rem;
+  }
+
+  .meetContainer {
+    flex-direction: row;
+    padding-inline: 20px;
+    height: 80vh;
+    min-height: unset;
+    gap: 6vw;
+  }
+
+  .leftPanel {
+    width: auto;
+  }
+
+  .leftPanel > div {
+    align-items: flex-start;
+    text-align: left;
+    width: auto;
+  }
+
+  .leftPanel > div > h2 {
+    font-size: 2.2rem;
+  }
+
+  .meetingCodeInput {
+    width: auto;
+  }
+
+  .rightPanel {
+    width: auto;
+  }
+
+  .rightPanel > img {
+    width: 32vw;
+    max-width: 400px;
+  }
+}
+
+/* Desktop Styling */
+@media (min-width: 1024px) {
+  .navBar {
+    padding: 1rem;
+  }
+
+  .navLogo {
+    margin-left: 0.7rem;
+    font-size: 1rem;
+  }
+
+  .navField {
+    margin-right: 0.7rem;
+    font-size: 1rem;
+  }
+
+  .meetContainer {
+    gap: 10vw;
+    justify-content: center;
+  }
+
+  .leftPanel > div > h2 {
+    font-size: 3rem;
+  }
+
+  .rightPanel > img {
+    width: 25vw;
+  }
 }
 
 /* History Component */
 
-.historyContainer > h1 {
+.historyContainer {
+  height: 100vh;
+  width: 100%;
+  background-color: #0f172a;
+  color: white;
+}
+
+.historyBody > h1 {
   text-align: center;
   margin-top: 2rem;
 }
@@ -81,4 +192,5 @@
   color: white !important;
   border-radius: 1rem !important;
   margin: 2rem auto;
+  margin-bottom: 0;
 }

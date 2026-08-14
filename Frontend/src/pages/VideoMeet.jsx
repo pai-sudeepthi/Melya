@@ -46,8 +46,62 @@ export default function VideoMeet() {
   const videoRef = useRef([]);
   let [videos, setVideos] = useState([]);
 
-  // todo
-  // if(isChrome()===false)
+  let showModelRef = useRef(showModel);
+
+  useEffect(() => {
+    showModelRef.current = showModel;
+  }, [showModel]);
+
+  let isChrome = () => {
+    const userAgent = navigator.userAgent.toLowerCase();
+    return (
+      /chrome|chromium|crios/.test(userAgent) &&
+      !/edge|edg|opr\//.test(userAgent)
+    );
+  };
+
+  let stopStreamTracks = (stream) => {
+    if (!stream) return;
+    stream.getTracks().forEach((track) => track.stop());
+  };
+
+  let cleanupPeerConnection = (id) => {
+    if (connections[id]) {
+      connections[id].close();
+      delete connections[id];
+    }
+    delete pendingCandidates[id];
+    delete negotiationNeeded[id];
+    delete makingOffer[id];
+  };
+
+  let cleanupCallSession = () => {
+    Object.keys(connections).forEach((id) => cleanupPeerConnection(id));
+    setVideos([]);
+    setMessages([]);
+    setNewMessages(0);
+
+    if (localVideoRef.current && localVideoRef.current.srcObject) {
+      stopStreamTracks(localVideoRef.current.srcObject);
+      localVideoRef.current.srcObject = null;
+    }
+
+    if (window.localStream) {
+      stopStreamTracks(window.localStream);
+      window.localStream = null;
+    }
+
+    if (socketRef.current) {
+      socketRef.current.disconnect();
+      socketRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      cleanupCallSession();
+    };
+  }, []);
 
   const getPermissions = async () => {
     try {
@@ -299,7 +353,7 @@ export default function VideoMeet() {
       { sender: sender, data: data },
     ]);
 
-    if (socketIdSender !== socketIDRef.current) {
+    if (socketIdSender !== socketIDRef.current && !showModelRef.current) {
       setNewMessages((prevMessages) => prevMessages + 1);
     }
   };
@@ -314,11 +368,23 @@ export default function VideoMeet() {
 
       socketRef.current.on("user-left", (id) => {
         if (connections[id]) {
+          const peerStream = connections[id].getRemoteStreams?.()[0];
+          if (peerStream) {
+            stopStreamTracks(peerStream);
+          }
           connections[id].close();
           delete connections[id];
         }
         delete pendingCandidates[id];
-        setVideos((videos) => videos.filter((video) => video.socketId !== id));
+        delete negotiationNeeded[id];
+        delete makingOffer[id];
+        setVideos((videos) => {
+          const removedVideo = videos.find((video) => video.socketId === id);
+          if (removedVideo && removedVideo.stream) {
+            stopStreamTracks(removedVideo.stream);
+          }
+          return videos.filter((video) => video.socketId !== id);
+        });
       });
 
       socketRef.current.on("user-joined", (id, clients) => {
@@ -471,15 +537,26 @@ export default function VideoMeet() {
     setMessage("");
   };
 
-  let handleEndCall = () => {
-    try {
-      let tracks = localVideoRef.current.srcObject.getTracks();
-      tracks.forEach((track) => track.stop());
-    } catch (e) {
-      console.log(e);
-    }
+  let getGridLayout = (count) => {
+    if (count <= 1) return { columns: 1, rows: 1 };
+    const columns = Math.ceil(Math.sqrt(count));
+    const rows = Math.ceil(count / columns);
+    return { columns, rows };
+  };
 
+  let handleEndCall = () => {
+    cleanupCallSession();
     routeTo("/home");
+  };
+
+  let handleShowModel = () => {
+    setShowModel((prev) => {
+      const next = !prev;
+      if (next) {
+        setNewMessages(0);
+      }
+      return next;
+    });
   };
 
   return (
@@ -560,6 +637,23 @@ export default function VideoMeet() {
                     id="filled-basic"
                     label="Enter your message"
                     variant="filled"
+                    sx={{
+                      "& .MuiInputLabel-root": {
+                        color: "rgba(255,255,255,0.8)",
+                        "&.Mui-focused": {
+                          color: "#ffffff",
+                        },
+                      },
+                      "& .MuiOutlinedInput-root": {
+                        color: "#ffffff",
+                        "& fieldset": {
+                          borderColor: "rgba(255,255,255,0.7)",
+                        },
+                        "&.Mui-focused fieldset": {
+                          borderColor: "#ffffff",
+                        },
+                      },
+                    }}
                   />
                   <Button variant="contained" onClick={sendMessage}>
                     Send
@@ -591,10 +685,7 @@ export default function VideoMeet() {
             )}
 
             <Badge badgeContent={newMessages} max={99} color="primary">
-              <IconButton
-                onClick={() => setShowModel(!showModel)}
-                style={{ color: "white" }}
-              >
+              <IconButton onClick={handleShowModel} style={{ color: "white" }}>
                 <ChatIcon />
               </IconButton>
             </Badge>
@@ -607,9 +698,15 @@ export default function VideoMeet() {
             muted
           ></video>
 
-          <div className={styles.conferenceView}>
+          <div
+            className={styles.conferenceView}
+            style={{
+              gridTemplateColumns: `repeat(${getGridLayout(videos.length).columns}, 1fr)`,
+              gridTemplateRows: `repeat(${getGridLayout(videos.length).rows}, 1fr)`,
+            }}
+          >
             {videos.map((video) => (
-              <div key={video.socketId}>
+              <div key={video.socketId} className={styles.conferenceViewTile}>
                 <video
                   className={styles.conferenceViewVideo}
                   data-socket={video.socketId}
