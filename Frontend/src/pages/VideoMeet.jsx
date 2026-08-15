@@ -45,6 +45,17 @@ export default function VideoMeet() {
 
   const videoRef = useRef([]);
   let [videos, setVideos] = useState([]);
+  let [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" ? window.innerWidth < 768 : false,
+  );
+
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 767px)");
+    const handleChange = (e) => setIsMobile(e.matches);
+    mql.addEventListener("change", handleChange);
+    setIsMobile(mql.matches);
+    return () => mql.removeEventListener("change", handleChange);
+  }, []);
 
   let showModelRef = useRef(showModel);
 
@@ -535,8 +546,9 @@ export default function VideoMeet() {
     setMessage("");
   };
 
-  let getGridLayout = (count) => {
+  let getGridLayout = (count, mobile) => {
     if (count <= 1) return { columns: 1, rows: 1 };
+    if (mobile) return { columns: 1, rows: count };
     const columns = Math.ceil(Math.sqrt(count));
     const rows = Math.ceil(count / columns);
     return { columns, rows };
@@ -698,10 +710,18 @@ export default function VideoMeet() {
 
           <div
             className={styles.conferenceView}
-            style={{
-              gridTemplateColumns: `repeat(${getGridLayout(videos.length).columns}, 1fr)`,
-              gridTemplateRows: `repeat(${getGridLayout(videos.length).rows}, 1fr)`,
-            }}
+            style={
+              isMobile
+                ? {
+                    gridTemplateColumns: "1fr",
+                    gridTemplateRows: "none",
+                    gridAutoRows: "minmax(180px, 1fr)",
+                  }
+                : {
+                    gridTemplateColumns: `repeat(${getGridLayout(videos.length, isMobile).columns}, 1fr)`,
+                    gridTemplateRows: `repeat(${getGridLayout(videos.length, isMobile).rows}, 1fr)`,
+                  }
+            }
           >
             {videos.map((video) => (
               <div key={video.socketId} className={styles.conferenceViewTile}>
