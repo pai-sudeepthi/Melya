@@ -56,7 +56,7 @@
 .conferenceViewTile {
   position: relative;
   width: 100%;
-  height: 100%;
+  height: 90%;
   min-height: 160px;
   overflow: hidden;
   border-radius: 12px;
@@ -99,61 +99,6 @@
   gap: 0.5rem;
 }
 
-@media (min-width: 768px) {
-  .meetUserVideo {
-    bottom: 6rem;
-    right: 1.2rem;
-    height: 22vh;
-    max-height: 180px;
-  }
-
-  .buttonContainer svg {
-    font-size: 2.3rem;
-  }
-
-  .conferenceView {
-    top: 1rem;
-    left: 1rem;
-    right: 1rem;
-    bottom: 3rem;
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .chatRoom {
-    left: auto;
-    top: 0.7rem;
-    right: 0.7rem;
-    width: 45vw;
-    height: 88vh;
-  }
-}
-
-@media (min-width: 1024px) {
-  .meetUserVideo {
-    bottom: 10vh;
-    left: 4vh;
-    right: auto;
-    height: 30vh;
-    max-height: none;
-  }
-
-  .buttonContainer svg {
-    font-size: 3rem;
-  }
-
-  .conferenceView {
-    bottom: 2rem;
-    width: 95vw;
-    height: 90vh;
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .chatRoom {
-    width: 30vw;
-    height: 90vh;
-  }
-}
-
 /* Lobby Container */
 .lobbyContainer {
   background-color: #0f172a;
@@ -189,6 +134,34 @@
 }
 
 @media (min-width: 768px) {
+  .meetUserVideo {
+    bottom: 6rem;
+    right: 1.2rem;
+    height: 22vh;
+    max-height: 180px;
+  }
+
+  .buttonContainer svg {
+    font-size: 2.3rem;
+  }
+
+  .conferenceView {
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    bottom: 3rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chatRoom {
+    left: auto;
+    top: 0.7rem;
+    right: 0.7rem;
+    width: 45vw;
+    height: 88vh;
+  }
+
+  /* Lobby */
   .lobbyContainer {
     gap: 2rem;
     padding: 2.5rem;
@@ -209,6 +182,41 @@
 }
 
 @media (min-width: 1024px) {
+  .meetUserVideo {
+    bottom: 10vh;
+    left: 4vh;
+    right: auto;
+    height: 30vh;
+    max-height: none;
+  }
+
+  .buttonContainer svg {
+    font-size: 3rem;
+  }
+
+  .conferenceView {
+    bottom: 2rem;
+    width: 95vw;
+    height: 90vh;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .conferenceViewVideo {
+    width: 100%;
+    height: 100%;
+  }
+
+  .conferenceViewTile {
+    width: 100%;
+    height: 100%;
+  }
+
+  .chatRoom {
+    width: 30vw;
+    height: 90vh;
+  }
+
+  /* Lobby */
   .lobbyContainer {
     padding: 3rem;
   }
