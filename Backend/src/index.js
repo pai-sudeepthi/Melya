@@ -31,7 +31,7 @@ const start = async () => {
     process.exit(1);
   }
   const connection = await mongoose.connect(mongoUrl);
-  console.log("Connected to MongoDB");
+  console.log(`Connected to MongoDB: ${connection.connection.host}`);
   server.listen(app.get("port"), () => {
     console.log(`Server is running on port ${app.get("port")}`);
   });
