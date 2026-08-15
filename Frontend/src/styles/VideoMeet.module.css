@@ -7,8 +7,8 @@
 .meetUserVideo {
   position: absolute;
   bottom: 5.5rem;
-  right: 0.8rem;
-  left: auto;
+  left: 0.8rem;
+  right: auto;
   height: 16vh;
   max-height: 130px;
   width: auto;
