@@ -7,10 +7,9 @@ let timeOnline = {};
 export const connectToSocket = (server) => {
   const io = new Server(server, {
     cors: {
-      origin: "*", //Change during production to the domain of the frontend
-      methods: ["GET", "POST"], //Change during production to the methods used by the frontend
-      allowedHeaders: ["*"], //Change during production to the headers used by the frontend
-      credentials: true, //Change during production to false and add the domain of the frontend  to the origin array
+      origin: process.env.FRONTEND_URL || "http://localhost:5173",
+      methods: ["GET", "POST"],
+      credentials: true,
     },
   });
 
