@@ -16,7 +16,7 @@ function Home() {
   function logout() {
     const token = localStorage.getItem("token");
 
-    fetch("http://localhost:8000/api/users/logout", {
+    fetch(`${import.meta.env.VITE_API_URL}/api/users/logout`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ token }),

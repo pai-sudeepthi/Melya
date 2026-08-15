@@ -14,12 +14,12 @@ import { useNavigate } from "react-router-dom";
 import styles from "../styles/VideoMeet.module.css";
 import { ClassNames } from "@emotion/react";
 
-const server_url = "http://localhost:8000"; // put this inside env
+const server_url = `${import.meta.env.VITE_API_URL}`;
 
 let connections = {};
 let pendingCandidates = {};
 let makingOffer = {};
-let negotiationNeeded = {}; // per-peer flag: "someone tried to renegotiate while busy"
+let negotiationNeeded = {};
 
 const peerConfigConnections = {
   iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
@@ -249,7 +249,7 @@ export default function VideoMeet() {
   let renegotiate = (id) => {
     if (!connections[id]) return;
     if (connections[id].signalingState !== "stable") {
-      negotiationNeeded[id] = true; // remember to retry later
+      negotiationNeeded[id] = true;
       return;
     }
     makingOffer[id] = true;
@@ -271,7 +271,6 @@ export default function VideoMeet() {
 
   //Helper function
   let isPolite = (fromId) => {
-    // deterministic: whichever socket id sorts first is "polite"
     return socketIDRef.current < fromId;
   };
 
@@ -290,11 +289,11 @@ export default function VideoMeet() {
         const ignoreOffer = !polite && offerCollision;
 
         if (ignoreOffer) {
-          return; // impolite peer: drop the incoming offer, let ours win
+          return;
         }
 
         (offerCollision
-          ? pc.setLocalDescription({ type: "rollback" }) // polite peer: back off first
+          ? pc.setLocalDescription({ type: "rollback" })
           : Promise.resolve()
         )
           .then(() =>
@@ -322,7 +321,6 @@ export default function VideoMeet() {
               description.type === "answer" &&
               negotiationNeeded[fromId]
             ) {
-              // a renegotiation was queued while this connection was busy — run it now
               negotiationNeeded[fromId] = false;
               renegotiate(fromId);
             }
@@ -359,7 +357,7 @@ export default function VideoMeet() {
   };
 
   let connectToSocketServer = () => {
-    socketRef.current = io.connect(server_url, { secure: false });
+    socketRef.current = io.connect(server_url);
     socketRef.current.on("signal", gotMessageFromServer);
     socketRef.current.on("connect", () => {
       socketRef.current.emit("join-call", window.location.href);
