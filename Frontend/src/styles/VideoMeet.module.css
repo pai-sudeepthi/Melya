@@ -83,15 +83,49 @@
   color: #c8c6c6;
   z-index: 6;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
 }
 
 .chatContainer {
   position: relative;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chats {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  padding-right: 0.35rem;
+  min-height: 0;
+}
+
+.chats::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chats::-webkit-scrollbar-track {
+  background: #94a3b81f;
+  border-radius: 10px;
+}
+
+.chats::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #233663, #0a152e);
+  border-radius: 10px;
 }
 
 .chattingArea {
-  position: absolute;
+  position: static;
   bottom: 0;
   left: 0;
   right: 0;

@@ -579,6 +579,7 @@ export default function VideoMeet() {
               id="outlined-basic"
               label="Username"
               value={username}
+              required
               onChange={(e) => setUsername(e.target.value)}
               variant="outlined"
               sx={{
@@ -604,7 +605,16 @@ export default function VideoMeet() {
                 },
               }}
             />
-            <Button variant="contained" onClick={connect}>
+            <Button
+              variant="contained"
+              onClick={
+                username.trim() != ""
+                  ? connect
+                  : () => {
+                      alert("Enter Username");
+                    }
+              }
+            >
               Connect
             </Button>
           </div>
@@ -625,13 +635,13 @@ export default function VideoMeet() {
               <div className={styles.chatContainer}>
                 <h1>Chat</h1>
 
-                <div>
+                <div className={styles.chats}>
                   {messages.length > 0 ? (
                     messages.map((message, index) => {
                       return (
                         <div key={index} style={{ marginBottom: "20px" }}>
                           <p style={{ fontWeight: "bold" }}>{message.sender}</p>
-                          <p>{message.data}</p>
+                          <p style={{ textWrap: "wrap" }}>{message.data}</p>
                         </div>
                       );
                     })
@@ -653,6 +663,9 @@ export default function VideoMeet() {
                         "&.Mui-focused": {
                           color: "#ffffff",
                         },
+                      },
+                      "& .MuiFilledInput-root": {
+                        color: "white",
                       },
                       "& .MuiOutlinedInput-root": {
                         color: "#ffffff",
